@@ -140,11 +140,6 @@
         <!--            <artifactId>spring-kafka-test</artifactId>-->
         <!--            <scope>test</scope>-->
         <!--        </dependency>-->
-        <dependency>
-            <groupId>backend.academy</groupId>
-            <artifactId>test</artifactId>
-            <version>${revision}</version>
-        </dependency>
     </dependencies>
 
     <build>
