@@ -19,6 +19,7 @@
         <module>bot</module>
         <module>report</module>
         <module>scrapper</module>
+        <!--        <module>dto</module>-->
     </modules>
 
     <properties>
@@ -191,6 +192,7 @@
                             <path>
                                 <groupId>org.projectlombok</groupId>
                                 <artifactId>lombok</artifactId>
+                                <version>1.18.36</version>
                             </path>
                             <path>
                                 <groupId>com.google.errorprone</groupId>

@@ -1,8 +1,11 @@
 app:
-  github-token: ${GITHUB_TOKEN} # env variable
+  github:
+    token: ${GITHUB_TOKEN} # env variable
+    url: https://api.github.com
   stackoverflow:
     key: ${SO_TOKEN_KEY}
     access-token: ${SO_ACCESS_TOKEN}
+    url: https://api.stackexchange.com/2.3
 
 spring:
   application:
@@ -16,8 +19,12 @@ spring:
 
 server:
   port: 8081
+  base-url: http://localhost:8081
 
 springdoc:
   swagger-ui:
     enabled: true
     path: /swagger-ui
+
+bot:
+  base-url: http://localhost:8080

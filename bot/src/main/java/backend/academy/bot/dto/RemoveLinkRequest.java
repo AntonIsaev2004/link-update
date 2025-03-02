@@ -1,0 +1,15 @@
+package backend.academy.bot.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+//@Data
+//@NoArgsConstructor
+//@AllArgsConstructor
+//public class RemoveLinkRequest {
+//    private String link;
+//}
+public record RemoveLinkRequest (
+    String link
+) {}
