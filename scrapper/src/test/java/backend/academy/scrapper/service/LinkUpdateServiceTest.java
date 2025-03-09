@@ -1,5 +1,11 @@
 package backend.academy.scrapper.service;
 
+import static org.mockito.Mockito.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
 import backend.academy.dto.LinkUpdate;
 import backend.academy.scrapper.components.BotClient;
 import backend.academy.scrapper.components.GitHubClient;
@@ -13,11 +19,6 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import static org.mockito.Mockito.any;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 @WireMockTest(httpPort = 8081)
 public class LinkUpdateServiceTest {

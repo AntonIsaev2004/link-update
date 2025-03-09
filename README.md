@@ -17,10 +17,13 @@
 * получить ключ, секрет и токен после регистрации (или можно воспользоваться кодом классов [AuthController](./scrapper/src/main/java/backend/academy/scrapper/controller/AuthController.java) и [GetAccessToken](./scrapper/src/main/java/backend/academy/scrapper/service/GetAccessToken.java))
 * получить токен [github](https://ru.stackoverflow.com/questions/1379428/%D0%9A%D0%B0%D0%BA-%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C-%D1%82%D0%BE%D0%BA%D0%B5%D0%BD-%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE-%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%B0-%D0%BD%D0%B0-github)
 * поместить все эти данные в переменные окружения с такими именами
-  * TELEGRAM_TOKEN=ваше значение
-  * GITHUB_TOKEN=ваше значение
-  * SO_TOKEN_KEY=ваше значение
-  * SO_ACCESS_TOKEN=ваше значение
-  * SO_CLIENT_SECRET=ваше значение
+
+|         Имя переменной         |
+|--------------------------------|
+| TELEGRAM_TOKEN=ваше значение   |
+| GITHUB_TOKEN=ваше значение     |
+| SO_TOKEN_KEY=ваше значение     |
+| SO_ACCESS_TOKEN=ваше значение  |
+| SO_CLIENT_SECRET=ваше значение |
 
 Для дополнительной справки: [HELP.md](./HELP.md)
