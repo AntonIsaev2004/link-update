@@ -1,0 +1,21 @@
+messages:
+  successRegister: "Вы успешно зарегистрированы!"
+  noTrackedLinks: "У вас нет отслеживаемых ссылок"
+  helpCommand: |
+    Доступные команды:
+    /track - добавить ссылку
+    /untrack - удалить ссылку
+    /list - показать список
+  trackCommand: "Введите ссылку для отслеживания:"
+  untrackCommand: "Введите ссылку для удаления:"
+  unknownCommand: "Неизвестная команда. Используйте /help."
+  unknownError: "unknown error"
+  unknownMessage: "Я вас не понял. Используйте /help."
+  printTags: "Введите теги (через пробел, опционально):"
+  printFilters: "Настройте фильтры (опционально):"
+  successAddLink: "Ссылка успешно добавлена!"
+  successDeleteLink: "Ссылка удалена!"
+  formatLink: "%s\n Теги: %s\n Фильтры: %s"
+  no: "Нет"
+  commaWithSpace: ", "
+  updatesViaLink: "Обновление по ссылке: "

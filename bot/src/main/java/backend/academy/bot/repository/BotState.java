@@ -7,4 +7,3 @@ public enum BotState {
     WAITING_FOR_TRACK_FILTERS,
     WAITING_FOR_UNTRACK_LINK
 }
-

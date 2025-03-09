@@ -1,6 +1,6 @@
 package backend.academy.scrapper.components;
 
-import backend.academy.scrapper.dto.LinkUpdate;
+import backend.academy.dto.LinkUpdate;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,10 +19,6 @@ public class BotClient {
 
     public void sendUpdate(LinkUpdate update) {
         log.info("Отправляю уведомление");
-        restClient.post()
-            .uri("/updates")
-            .body(update)
-            .retrieve()
-            .toBodilessEntity();
+        restClient.post().uri("/updates").body(update).retrieve().toBodilessEntity();
     }
 }

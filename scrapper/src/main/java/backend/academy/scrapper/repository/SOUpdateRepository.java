@@ -1,9 +1,8 @@
 package backend.academy.scrapper.repository;
 
-import org.springframework.stereotype.Repository;
-
 import java.util.HashMap;
 import java.util.Map;
+import org.springframework.stereotype.Repository;
 
 @Repository
 public class SOUpdateRepository {
@@ -26,4 +25,3 @@ public class SOUpdateRepository {
         lastCommentIds.put(questionId, commentId);
     }
 }
-

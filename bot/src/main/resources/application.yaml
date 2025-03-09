@@ -1,5 +1,6 @@
 app:
-  telegram-token: ${TELEGRAM_TOKEN}
+  telegramToken: ${TELEGRAM_TOKEN}
+#  telegramToken: "wdkncvw"
 
 spring:
   application:
@@ -10,6 +11,8 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+  config:
+    import: "classpath:message.yaml"
 
 server:
   port: 8080

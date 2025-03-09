@@ -1,20 +1,16 @@
 package backend.academy.scrapper.service;
 
-import backend.academy.scrapper.dto.LinkUpdate;
-import backend.academy.scrapper.repository.MapLinkRepository;
-import backend.academy.scrapper.repository.LinkData;
-import backend.academy.scrapper.repository.SOUpdateRepository;
-import backend.academy.scrapper.components.StackOverflowClient;
-import backend.academy.scrapper.components.GitHubClient;
+import backend.academy.dto.LinkUpdate;
 import backend.academy.scrapper.components.BotClient;
+import backend.academy.scrapper.components.GitHubClient;
+import backend.academy.scrapper.components.StackOverflowClient;
+import backend.academy.scrapper.repository.MapLinkRepository;
+import java.util.List;
+import java.util.Random;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
 
 @Service
 @RequiredArgsConstructor
@@ -26,7 +22,6 @@ public class LinkUpdateService {
     private final BotClient botClient;
     private final Random random = new Random();
 
-
     @Scheduled(fixedRate = 30000)
     public void checkForUpdates() {
         log.info("Запускаем проверку обновлений...");
@@ -36,7 +31,8 @@ public class LinkUpdateService {
                 Long questionId = Long.valueOf(url.substring(url.lastIndexOf("/") + 1));
                 updateFlg = stackOverflowClient.checkForUpdates(questionId);
             } else if (url.contains("github.com")) {
-                String[] parts = url.split("/");
+                String[] parts = url.split("/", 5);
+                //                List<String> parts = Splitter.on('/').splitToList(url);
                 String owner = parts[3];
                 String repo = parts[4];
 

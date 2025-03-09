@@ -32,6 +32,12 @@
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>backend.academy</groupId>
+            <artifactId>dto</artifactId>
+            <version>${revision}</version>
+        </dependency>
+
         <!-- Postgres -->
         <!--        <dependency>-->
         <!--            <groupId>org.springframework.boot</groupId>-->

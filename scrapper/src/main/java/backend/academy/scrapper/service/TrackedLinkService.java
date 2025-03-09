@@ -1,19 +1,22 @@
 package backend.academy.scrapper.service;
 
-import backend.academy.scrapper.dto.AddLinkRequest;
-import backend.academy.scrapper.dto.LinkResponse;
-import backend.academy.scrapper.dto.ListLinksResponse;
-import backend.academy.scrapper.dto.RemoveLinkRequest;
-import backend.academy.scrapper.exception.TMPException;
+import backend.academy.dto.AddLinkRequest;
+import backend.academy.dto.LinkResponse;
+import backend.academy.dto.ListLinksResponse;
+import backend.academy.dto.RemoveLinkRequest;
+import backend.academy.scrapper.components.LinkValidator;
+import backend.academy.scrapper.exception.AlreadyTrackedLinkException;
+import backend.academy.scrapper.exception.InvalidUrlException;
+import backend.academy.scrapper.exception.LinkNotExistsException;
+import backend.academy.scrapper.exception.RepoNotFoundException;
 import backend.academy.scrapper.repository.LinkData;
 import backend.academy.scrapper.repository.MapLinkRepository;
-import backend.academy.scrapper.components.LinkValidator;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
@@ -28,16 +31,17 @@ public class TrackedLinkService {
         log.info("Запрос на получение ссылок {}", links.isEmpty() ? null : links.getFirst());
 
         return new ListLinksResponse(
-            links.stream()
-                .map(link -> {
-                    LinkData data = linkRepository.getLinkData(link, chatId);
-                    return new LinkResponse(random.nextLong(), link,
-                        data != null ? data.tags() : List.of(),
-                        data != null ? data.filters() : List.of());
-                })
-                .collect(Collectors.toList()),
-            links.size()
-        );
+                links.stream()
+                        .map(link -> {
+                            LinkData data = linkRepository.getLinkData(link, chatId);
+                            return new LinkResponse(
+                                    random.nextLong(),
+                                    link,
+                                    data != null ? data.tags() : List.of(),
+                                    data != null ? data.filters() : List.of());
+                        })
+                        .collect(Collectors.toList()),
+                links.size());
     }
 
     public LinkResponse addTrackedLink(Long chatId, AddLinkRequest request) {
@@ -46,41 +50,39 @@ public class TrackedLinkService {
 
         if (!linkValidator.isValidUrl(link)) {
             log.error("Некорректная ссылка: {}", link);
-            throw new TMPException();
+            throw new InvalidUrlException();
         }
 
         if (linkValidator.isValidStackOverflowUrl(link)) {
             link = linkValidator.normalizeStackOverflowUrl(link);
-        }
-
-        if (linkValidator.isValidGitHubUrl(link) && !linkValidator.isExistingGitHubRepo(link)) {
+        } else if (!linkValidator.isExistingGitHubRepo(link)) {
             log.error("Репозиторий не существует: {}", link);
-            throw new TMPException();
+            throw new RepoNotFoundException();
         }
 
         if (linkRepository.exists(link, chatId)) {
-            throw new TMPException();
+            throw new AlreadyTrackedLinkException();
         }
 
         linkRepository.add(chatId, new AddLinkRequest(link, request.tags(), request.filters()));
 
         return new LinkResponse(random.nextLong(), link, request.tags(), request.filters());
-//        return null;
     }
 
     public LinkResponse removeTrackedLink(Long chatId, RemoveLinkRequest request) {
         String link = request.link();
 
         if (!linkRepository.exists(link, chatId)) {
-            throw new TMPException();
+            throw new LinkNotExistsException();
         }
 
         LinkData data = linkRepository.getLinkData(link, chatId);
         linkRepository.deleteChat(link, chatId);
 
-        return new LinkResponse(random.nextLong(), link,
-            data != null ? data.tags() : List.of(),
-            data != null ? data.filters() : List.of());
-//        return null;
+        return new LinkResponse(
+                random.nextLong(),
+                link,
+                data != null ? data.tags() : List.of(),
+                data != null ? data.filters() : List.of());
     }
 }

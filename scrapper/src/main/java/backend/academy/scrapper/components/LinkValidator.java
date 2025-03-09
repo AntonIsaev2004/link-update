@@ -1,24 +1,18 @@
 package backend.academy.scrapper.components;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
-
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 @Component
 @RequiredArgsConstructor
 @Slf4j
 public class LinkValidator {
-    private static final Pattern STACKOVERFLOW_PATTERN = Pattern.compile(
-        "^https://stackoverflow\\.com/questions/(\\d+)(?:/[-a-zA-Z0-9]*)?$"
-    );
-    private static final Pattern GITHUB_PATTERN = Pattern.compile(
-        "^https://github\\.com/([^/]+)/([^/]+)(?:/.*)?$"
-    );
+    private static final Pattern STACKOVERFLOW_PATTERN =
+            Pattern.compile("^https://stackoverflow\\.com/questions/([0-9]+)(?:/\\S*)?$");
+    private static final Pattern GITHUB_PATTERN = Pattern.compile("^https://github\\.com/([^/]+)/([^/]+)(?:/.*)?$");
     private final GitHubClient gitHubClient;
 
     public boolean isValidStackOverflowUrl(String url) {
