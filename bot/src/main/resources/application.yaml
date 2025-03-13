@@ -1,5 +1,6 @@
 app:
-  telegram-token: ${TELEGRAM_TOKEN} # env variable
+  telegramToken: ${TELEGRAM_TOKEN}
+#  telegramToken: "wdkncvw"
 
 spring:
   application:
@@ -10,11 +11,17 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+  config:
+    import: "classpath:message.yaml"
 
 server:
   port: 8080
+  base-url: http://localhost:8080
 
 springdoc:
   swagger-ui:
     enabled: true
     path: /swagger-ui
+
+scrapper:
+  base-url: http://localhost:8081
